@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "text": "I am round and red. I grow on a tree. I am sweet and good to eat. What am I?",
+    "options": ["banana", "apple", "orange", "grape"],
+    "answer_idx": 1,
+    "hint_words": { "round": "圆的", "sweet": "甜的", "tree": "树", "eat": "吃" }
+  },
+  {
+    "id": 2,
+    "text": "I have four legs but cannot walk. You sit on me every day. What am I?",
+    "options": ["table", "dog", "chair", "bed"],
+    "answer_idx": 2,
+    "hint_words": { "legs": "腿", "sit": "坐", "four": "四个", "walk": "走路" }
+  },
+  {
+    "id": 3,
+    "text": "I am yellow and bright. I shine in the sky during the day. What am I?",
+    "options": ["moon", "star", "sun", "cloud"],
+    "answer_idx": 2,
+    "hint_words": { "yellow": "黄色的", "bright": "明亮的", "sky": "天空", "shine": "发光" }
+  },
+  {
+    "id": 4,
+    "text": "I have pages but I am not a calendar. You read me. What am I?",
+    "options": ["newspaper", "book", "letter", "poster"],
+    "answer_idx": 1,
+    "hint_words": { "pages": "页", "read": "阅读", "calendar": "日历" }
+  },
+  {
+    "id": 5,
+    "text": "I fall down but never get hurt. I am white and cold. What am I?",
+    "options": ["ice", "snow", "hail", "rain"],
+    "answer_idx": 1,
+    "hint_words": { "fall": "下落", "white": "白色的", "cold": "冷的" }
+  },
+  {
+    "id": 6,
+    "text": "I have hands but I cannot clap. I tell you something important every day. What am I?",
+    "options": ["robot", "clock", "puppet", "statue"],
+    "answer_idx": 1,
+    "hint_words": { "hands": "指针/手", "clap": "鼓掌", "tell": "告诉" }
+  },
+  {
+    "id": 7,
+    "text": "I am always in front of you but cannot be seen. What am I?",
+    "options": ["shadow", "mirror", "future", "wind"],
+    "answer_idx": 2,
+    "hint_words": { "front": "前面", "seen": "看见", "always": "总是" }
+  },
+  {
+    "id": 8,
+    "text": "I can fly without wings. I carry letters and packages. What am I?",
+    "options": ["balloon", "email", "drone", "kite"],
+    "answer_idx": 1,
+    "hint_words": { "fly": "飞", "wings": "翅膀", "letters": "信件", "packages": "包裹" }
+  },
+  {
+    "id": 9,
+    "text": "I am full of holes but I can hold water. What am I?",
+    "options": ["net", "bucket", "sponge", "towel"],
+    "answer_idx": 2,
+    "hint_words": { "holes": "洞", "hold": "容纳", "water": "水" }
+  },
+  {
+    "id": 10,
+    "text": "I go up when rain falls down. What am I?",
+    "options": ["sun", "umbrella", "kite", "balloon"],
+    "answer_idx": 1,
+    "hint_words": { "rain": "雨", "falls": "下落", "up": "向上" }
+  }
+]

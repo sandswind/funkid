@@ -1,0 +1,12 @@
+{
+  "id": "g1_l01",
+  "title": "Hello, Friend! 你好，朋友！",
+  "grade": 1,
+  "sentences": [
+    { "text": "Hello! My name is Lily.",       "translation": "你好！我叫莉莉。" },
+    { "text": "I am six years old.",            "translation": "我六岁了。" },
+    { "text": "I have a cat. Her name is Mimi.", "translation": "我有一只猫。它叫咪咪。" },
+    { "text": "I like apples and milk.",         "translation": "我喜欢苹果和牛奶。" },
+    { "text": "Nice to meet you!",               "translation": "很高兴认识你！" }
+  ]
+}

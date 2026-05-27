@@ -1,0 +1,13 @@
+# Place ML model folders here:
+#
+#   coqui-model/              — Coqui TTS models (4 voices: owl, bear, robot, girl)
+#   vosk-model-en-small/      — Vosk ASR small English model (~50 MB)
+#
+# Download Vosk model:
+#   https://alphacephei.com/vosk/models  →  vosk-model-small-en-us-0.15
+#
+# Download Coqui models via: tts --list_models
+#   tts_models/en/ljspeech/tacotron2-DDC
+#   tts_models/en/ljspeech/fast_pitch
+#   tts_models/en/ljspeech/glow-tts
+#   tts_models/en/jenny/jenny

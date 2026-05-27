@@ -1,0 +1,20 @@
+# Python ML sidecar dependencies
+# Install with: pip install -r requirements.txt
+
+# TTS - Coqui TTS (neural text-to-speech)
+TTS==0.22.0
+
+# ASR - Vosk offline speech recognition
+vosk==0.3.45
+
+# Audio processing
+soundfile==0.12.1
+numpy==1.26.4
+
+# Forced alignment for word timestamps
+# montreal-forced-aligner is a separate install; lightweight fallback:
+# aeneas==1.7.3.0   # optional, heavier
+# We use a simple interpolation fallback bundled in tts_engine.py
+
+# Standard utils (usually pre-installed)
+# sys, os, json, time — stdlib only

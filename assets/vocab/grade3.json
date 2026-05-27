@@ -1,0 +1,17 @@
+[
+  { "word": "adventure", "phonetic": "/ədˈventʃər/", "phonics": ["əd", "ven", "tʃər"],  "zh": "冒险",    "example": "We had a great adventure.", "image_key": "adventure" },
+  { "word": "birthday",  "phonetic": "/ˈbɜːθdeɪ/",   "phonics": ["bɜːθ", "deɪ"],        "zh": "生日",    "example": "Happy birthday to you!", "image_key": "birthday"  },
+  { "word": "calendar",  "phonetic": "/ˈkælɪndər/",  "phonics": ["kæ", "lɪn", "dər"],   "zh": "日历",    "example": "I check the calendar.", "image_key": "calendar"  },
+  { "word": "discover",  "phonetic": "/dɪˈskʌvər/",  "phonics": ["dɪ", "skʌ", "vər"],   "zh": "发现",    "example": "We discover new things.", "image_key": "discover"  },
+  { "word": "exciting",  "phonetic": "/ɪkˈsaɪtɪŋ/",  "phonics": ["ɪk", "saɪ", "tɪŋ"],  "zh": "令人兴奋的","example": "The game is exciting.", "image_key": "exciting"  },
+  { "word": "festival",  "phonetic": "/ˈfestɪvl/",   "phonics": ["fes", "tɪ", "vl"],    "zh": "节日",    "example": "We celebrate the festival.", "image_key": "festival"  },
+  { "word": "garden",    "phonetic": "/ˈɡɑːdn/",     "phonics": ["ɡɑː", "dn"],          "zh": "花园",    "example": "We grow flowers in the garden.", "image_key": "garden"    },
+  { "word": "healthy",   "phonetic": "/ˈhelθi/",     "phonics": ["hel", "θi"],           "zh": "健康的",  "example": "Eat healthy food.", "image_key": "healthy"   },
+  { "word": "imagine",   "phonetic": "/ɪˈmædʒɪn/",   "phonics": ["ɪ", "mæ", "dʒɪn"],    "zh": "想象",    "example": "Imagine a magic world.", "image_key": "imagine"   },
+  { "word": "journey",   "phonetic": "/ˈdʒɜːni/",    "phonics": ["dʒɜː", "ni"],         "zh": "旅行",    "example": "We went on a long journey.", "image_key": "journey"   },
+  { "word": "knowledge", "phonetic": "/ˈnɒlɪdʒ/",    "phonics": ["n", "ɒ", "lɪdʒ"],     "zh": "知识",    "example": "Reading gives you knowledge.", "image_key": "knowledge" },
+  { "word": "library",   "phonetic": "/ˈlaɪbrəri/",  "phonics": ["laɪ", "brə", "ri"],   "zh": "图书馆",  "example": "I borrow books from the library.", "image_key": "library"   },
+  { "word": "mountain",  "phonetic": "/ˈmaʊntɪn/",   "phonics": ["maʊn", "tɪn"],        "zh": "山",      "example": "The mountain is very high.", "image_key": "mountain"  },
+  { "word": "natural",   "phonetic": "/ˈnætʃrəl/",   "phonics": ["næ", "tʃrəl"],        "zh": "自然的",  "example": "Natural food is healthy.", "image_key": "natural"   },
+  { "word": "ordinary",  "phonetic": "/ˈɔːdɪnəri/",  "phonics": ["ɔː", "dɪ", "nəri"],   "zh": "普通的",  "example": "It was an ordinary day.", "image_key": "ordinary"  }
+]

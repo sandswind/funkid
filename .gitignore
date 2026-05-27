@@ -1,0 +1,32 @@
+# Build output
+dist/
+target/
+node_modules/
+*.lock
+
+# Tauri
+src-tauri/target/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+sidecar/__pycache__/
+sidecar/*.egg-info/
+sidecar/funeng_sidecar
+
+# ML models (too large for git — download separately per assets/voices/.gitkeep)
+assets/voices/coqui-model/
+assets/voices/vosk-model-en-small/
+
+# TTS temp output
+/tmp/funeng_tts/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp

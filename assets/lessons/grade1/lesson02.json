@@ -1,0 +1,12 @@
+{
+  "id": "g1_l02",
+  "title": "My Family 我的家人",
+  "grade": 1,
+  "sentences": [
+    { "text": "This is my family.",              "translation": "这是我的家人。" },
+    { "text": "My father is tall and strong.",   "translation": "我爸爸又高又壮。" },
+    { "text": "My mother is kind and beautiful.", "translation": "我妈妈善良又漂亮。" },
+    { "text": "I have a little brother.",        "translation": "我有一个小弟弟。" },
+    { "text": "We are happy together.",          "translation": "我们在一起很快乐。" }
+  ]
+}
