@@ -4,166 +4,159 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useAppStore } from "../store/useAppStore";
 
 interface DictEntry {
-  word: string;
-  phonetic: string;
-  phonics: string[];
-  zh: string;
-  example: string;
-  image_path: string | null;
+  word: string; phonetic: string; phonics: string[];
+  zh: string; example: string; image_path: string | null;
 }
 
 export default function Dictionary() {
-  const [query, setQuery] = useState("");
-  const [entry, setEntry] = useState<DictEntry | null>(null);
+  const { vocab, addToVocab, settings } = useAppStore();
+  const [query, setQuery]     = useState("");
+  const [entry, setEntry]     = useState<DictEntry | null>(null);
   const [loading, setLoading] = useState(false);
-  const [addedAnim, setAddedAnim] = useState(false);
-  const { vocab, addToVocab, fetchVocab, settings } = useAppStore();
+  const [addAnim, setAddAnim] = useState(false);
 
-  const lookup = async (word?: string) => {
-    const w = (word ?? query).trim().toLowerCase();
-    if (!w) return;
+  const lookup = async (w?: string) => {
+    const word = (w ?? query).trim().toLowerCase();
+    if (!word) return;
     setLoading(true);
-    try {
-      const result = await invoke<DictEntry>("dict_lookup", { word: w });
-      setEntry(result);
-    } catch (err) {
-      console.error("Dict error:", err);
-    } finally {
-      setLoading(false);
-    }
+    try { setEntry(await invoke<DictEntry>("dict_lookup", { word })); }
+    catch (e) { console.error(e); }
+    finally { setLoading(false); }
   };
 
-  const speakWord = (text: string) => {
-    invoke("tts_speak", { text, voice: settings?.tts_voice ?? "owl", speed: 0.9 });
-  };
-
-  const speakPhoneme = (ph: string) => {
-    invoke("tts_speak", { text: ph, voice: settings?.tts_voice ?? "owl", speed: 0.6 });
-  };
+  const speak = (t: string, spd = 0.9) =>
+    invoke("tts_speak", { text: t, voice: settings?.tts_voice ?? "owl", speed: spd });
 
   const handleAdd = async () => {
     if (!entry) return;
     await addToVocab(entry.word);
-    setAddedAnim(true);
-    setTimeout(() => setAddedAnim(false), 1200);
+    setAddAnim(true); setTimeout(() => setAddAnim(false), 1200);
   };
 
-  const isInVocab = entry ? vocab.some((v) => v.word === entry.word) : false;
+  const inVocab = entry ? vocab.some((v) => v.word === entry.word) : false;
 
   return (
-    <div className="page" style={{ padding: 32, display: "flex", gap: 24 }}>
-      {/* Left: search + entry */}
-      <div style={{ flex: 1 }}>
-        <h2 style={{ fontSize: "1.8rem", fontWeight: 900, marginBottom: 24 }}>📖 魔法字典</h2>
+    <div className="page" style={{ flexDirection: "row" }}>
 
-        {/* Search bar */}
-        <div style={{ display: "flex", gap: 10, marginBottom: 24 }}>
-          <input
-            type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && lookup()}
-            placeholder="输入英文单词…"
-            style={{
-              flex: 1, padding: "14px 18px", borderRadius: 12, border: "1.5px solid var(--glass-border)",
-              background: "var(--glass-bg)", color: "white", fontFamily: "var(--font-en)",
-              fontSize: "1.1rem", outline: "none",
-            }}
-          />
-          <button className="btn btn-primary" style={{ minWidth: 80 }} onClick={() => lookup()} disabled={loading}>
-            {loading ? "⏳" : "🔍 查词"}
-          </button>
+      {/* ── Main panel ── */}
+      <div className="page" style={{ flex: 1 }}>
+        <div className="page-header">
+          <div>
+            <h2 className="page-title">📖 魔法字典</h2>
+            <p className="page-subtitle">Magic Dictionary</p>
+          </div>
         </div>
 
-        {/* Entry card */}
-        <AnimatePresence mode="wait">
-          {entry && (
-            <motion.div
-              key={entry.word}
-              className="glass"
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              style={{ padding: 28 }}
-            >
-              {/* Word + phonetic */}
-              <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 16 }}>
-                <h3 style={{ fontSize: "2.2rem", fontWeight: 900 }}>{entry.word}</h3>
-                <span style={{ fontSize: "1rem", opacity: 0.8 }}>{entry.phonetic}</span>
-                <button className="btn btn-glass" style={{ padding: "6px 14px", minHeight: "auto" }} onClick={() => speakWord(entry.word)}>
-                  🔊
-                </button>
-              </div>
+        <div className="page-content scroll-y" style={{ padding: "0 28px 32px", display: "flex", flexDirection: "column", gap: 16 }}>
 
-              {/* Phonics breakdown */}
-              <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 16 }}>
-                {entry.phonics.map((ph, i) => (
-                  <motion.button
-                    key={i}
-                    className="btn btn-glass"
-                    style={{ fontSize: "1.1rem", padding: "6px 14px", minHeight: "auto", color: "var(--gold)" }}
-                    whileTap={{ scale: 0.9 }}
-                    onClick={() => speakPhoneme(ph)}
-                    title={`点击发音: /${ph}/`}
-                  >
-                    /{ph}/
-                  </motion.button>
-                ))}
-              </div>
+          {/* Search bar */}
+          <div style={{ display: "flex", gap: 10 }}>
+            <input className="input" style={{ flex: 1, borderRadius: "var(--r-xl)" }}
+              value={query} onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={(e) => e.key === "Enter" && lookup()}
+              placeholder="🔍  输入英文单词…"
+            />
+            <button className="btn btn-primary" style={{ borderRadius: "var(--r-xl)", minWidth: 80 }}
+              onClick={() => lookup()} disabled={loading}>
+              {loading ? "⏳" : "查词"}
+            </button>
+          </div>
 
-              {/* Translation */}
-              <p style={{ fontSize: "1.3rem", fontWeight: 700, marginBottom: 8 }}>🇨🇳 {entry.zh}</p>
+          {/* Entry card */}
+          <AnimatePresence mode="wait">
+            {entry && (
+              <motion.div key={entry.word} className="glass"
+                initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}
+                style={{ padding: 26 }}>
 
-              {/* Example */}
-              <div style={{ background: "rgba(255,255,255,0.08)", borderRadius: 10, padding: "10px 16px", marginBottom: 16 }}>
-                <p style={{ fontSize: "1rem", fontStyle: "italic", opacity: 0.9 }}>"{entry.example}"</p>
-                <button className="btn btn-glass" style={{ marginTop: 8, padding: "4px 12px", fontSize: "0.85rem", minHeight: "auto" }} onClick={() => speakWord(entry.example)}>
-                  🔊 朗读例句
-                </button>
-              </div>
+                {/* Word row */}
+                <div style={{ display: "flex", alignItems: "baseline", gap: 14, marginBottom: 14, flexWrap: "wrap" }}>
+                  <h3 style={{ fontSize: "2rem", fontWeight: 900, letterSpacing: "-0.03em", fontFamily: "var(--font-display)" }}>
+                    {entry.word}
+                  </h3>
+                  <span className="t-secondary" style={{ fontFamily: "var(--font-mono)", fontSize: "0.95rem" }}>
+                    {entry.phonetic}
+                  </span>
+                  <button className="btn btn-glass btn-sm btn-icon" onClick={() => speak(entry.word)}>🔊</button>
+                </div>
 
-              {/* Add to vocab */}
-              <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                <button
-                  className="btn btn-primary"
-                  onClick={handleAdd}
-                  disabled={isInVocab}
-                  style={{ minWidth: 160 }}
-                >
-                  {isInVocab ? "✅ 已在生词本" : "🐉 加入生词本"}
-                </button>
-                <AnimatePresence>
-                  {addedAnim && (
-                    <motion.span
-                      initial={{ x: 0, opacity: 1, scale: 1 }}
-                      animate={{ x: 60, opacity: 0, scale: 0.5, y: -20 }}
-                      exit={{}}
-                      style={{ fontSize: "1.5rem" }}
-                    >
-                      🐉
-                    </motion.span>
-                  )}
-                </AnimatePresence>
-              </div>
-            </motion.div>
+                {/* Phonics chips */}
+                <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 16 }}>
+                  <span className="text-xs t-secondary font-600" style={{ alignSelf: "center", marginRight: 4 }}>自然拼读</span>
+                  {entry.phonics.map((ph, i) => (
+                    <motion.button key={i} whileTap={{ scale: 0.88 }}
+                      className="btn btn-tonal btn-sm btn-pill"
+                      style={{ fontFamily: "var(--font-mono)", fontSize: "0.88rem" }}
+                      onClick={() => speak(ph, 0.5)}>
+                      /{ph}/
+                    </motion.button>
+                  ))}
+                </div>
+
+                {/* Translation */}
+                <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16,
+                  padding: "12px 16px", borderRadius: "var(--r-md)", background: "rgba(255,255,255,0.05)" }}>
+                  <span style={{ fontSize: "1.1rem" }}>🇨🇳</span>
+                  <span style={{ fontSize: "1.15rem", fontWeight: 700 }}>{entry.zh}</span>
+                </div>
+
+                {/* Example */}
+                <div style={{ marginBottom: 20, padding: "12px 16px", borderRadius: "var(--r-md)",
+                  background: "rgba(79,142,247,0.10)", borderLeft: "3px solid var(--c-accent)" }}>
+                  <p style={{ fontStyle: "italic", fontSize: "0.95rem", color: "var(--t-secondary)", marginBottom: 8 }}>
+                    "{entry.example}"
+                  </p>
+                  <button className="btn btn-glass btn-sm" onClick={() => speak(entry.example)}>
+                    🔊 朗读例句
+                  </button>
+                </div>
+
+                {/* Add to vocab */}
+                <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                  <button className="btn btn-primary" onClick={handleAdd} disabled={inVocab} style={{ minWidth: 150 }}>
+                    {inVocab ? "✅ 已加入" : "🐉 加入生词本"}
+                  </button>
+                  <AnimatePresence>
+                    {addAnim && (
+                      <motion.span initial={{ x: 0, y: 0, opacity: 1, scale: 1 }}
+                        animate={{ x: 80, y: -30, opacity: 0, scale: 0.4 }} exit={{}}
+                        style={{ fontSize: "1.6rem", position: "absolute" }}>🐉
+                      </motion.span>
+                    )}
+                  </AnimatePresence>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* Empty state */}
+          {!entry && !loading && (
+            <div className="center" style={{ flex: 1, flexDirection: "column", gap: 12, opacity: 0.5, paddingTop: 40 }}>
+              <span style={{ fontSize: 56 }}>📖</span>
+              <p className="t-secondary text-sm">搜索一个英文单词开始吧</p>
+            </div>
           )}
-        </AnimatePresence>
+        </div>
       </div>
 
-      {/* Right: vocab book */}
-      <div className="glass" style={{ width: 220, padding: 20, flexShrink: 0 }}>
-        <h4 style={{ fontWeight: 800, marginBottom: 14 }}>🐉 我的生词本</h4>
-        <div className="scroll-y" style={{ maxHeight: 480 }}>
-          {vocab.length === 0 && <p style={{ opacity: 0.6, fontSize: "0.9rem" }}>还没有生词，快去查词吧！</p>}
+      {/* ── Vocab sidebar ── */}
+      <div style={{ width: 210, flexShrink: 0, borderLeft: "1px solid var(--glass-stroke)",
+        background: "rgba(255,255,255,0.03)", display: "flex", flexDirection: "column" }}>
+        <div style={{ padding: "20px 16px 10px" }}>
+          <p style={{ fontWeight: 800, fontSize: "0.9rem" }}>🐉 我的生词本</p>
+          <p className="text-xs t-secondary" style={{ marginTop: 3 }}>{vocab.length} 个单词</p>
+        </div>
+        <div className="scroll-y" style={{ flex: 1, padding: "0 10px 16px" }}>
+          {vocab.length === 0 && (
+            <p className="text-xs t-tertiary" style={{ padding: "8px 6px" }}>还没有生词，快去查词吧！</p>
+          )}
           {vocab.map((v) => (
-            <motion.div
-              key={v.word}
-              style={{ padding: "8px 10px", marginBottom: 6, background: "rgba(255,255,255,0.08)", borderRadius: 10, cursor: "pointer" }}
-              whileHover={{ background: "rgba(255,255,255,0.16)" }}
-              onClick={() => { setQuery(v.word); lookup(v.word); }}
-            >
-              <p style={{ fontWeight: 700 }}>{v.word}</p>
-              {v.mastered && <span style={{ fontSize: "0.75rem", color: "var(--emerald)" }}>✓ 已掌握</span>}
+            <motion.div key={v.word}
+              whileHover={{ background: "rgba(255,255,255,0.07)" }}
+              style={{ padding: "9px 10px", borderRadius: "var(--r-md)", cursor: "pointer", marginBottom: 2 }}
+              onClick={() => { setQuery(v.word); lookup(v.word); }}>
+              <p style={{ fontWeight: 700, fontSize: "0.9rem" }}>{v.word}</p>
+              {v.mastered && <span className="text-xs t-green">✓ 已掌握</span>}
             </motion.div>
           ))}
         </div>

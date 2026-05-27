@@ -1,145 +1,113 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 interface Props { onExit: () => void; }
 
 const PAIRS = [
-  { word: "apple",  emoji: "🍎" },
-  { word: "cat",    emoji: "🐱" },
-  { word: "dog",    emoji: "🐶" },
-  { word: "sun",    emoji: "☀️" },
-  { word: "tree",   emoji: "🌳" },
-  { word: "fish",   emoji: "🐟" },
+  { word: "apple", emoji: "🍎" }, { word: "cat",    emoji: "🐱" },
+  { word: "dog",   emoji: "🐶" }, { word: "sun",    emoji: "☀️"  },
+  { word: "tree",  emoji: "🌳" }, { word: "fish",   emoji: "🐟" },
 ];
 
 export default function MatchMatch({ onExit }: Props) {
-  const [selected, setSelected] = useState<{ side: "word" | "emoji"; idx: number } | null>(null);
-  const [matched, setMatched]   = useState<Set<number>>(new Set());
-  const [error, setError]       = useState(false);
+  const [sel, setSel]         = useState<{ side: "w" | "e"; idx: number } | null>(null);
+  const [matched, setMatched] = useState<Set<number>>(new Set());
+  const [wrong, setWrong]     = useState(false);
 
-  const [wordOrder]  = useState(() => [...PAIRS].sort(() => Math.random() - 0.5));
-  const [emojiOrder] = useState(() => [...PAIRS].sort(() => Math.random() - 0.5));
+  const [wordOrder]  = useState(() => [...PAIRS].sort(() => Math.random() - .5));
+  const [emojiOrder] = useState(() => [...PAIRS].sort(() => Math.random() - .5));
 
-  const finished = matched.size === PAIRS.length;
+  const pairIdx = (word: string) => PAIRS.findIndex(p => p.word === word);
+  const isMatchedW = (i: number) => matched.has(pairIdx(wordOrder[i].word));
+  const isMatchedE = (i: number) => matched.has(pairIdx(emojiOrder[i].word));
 
-  const handleSelect = (side: "word" | "emoji", idx: number) => {
-    if (finished) return;
-    const item = side === "word" ? wordOrder[idx] : emojiOrder[idx];
-    if (matched.has(PAIRS.findIndex((p) => p.word === item.word))) return;
+  const pick = (side: "w" | "e", idx: number) => {
+    const item = side === "w" ? wordOrder[idx] : emojiOrder[idx];
+    if (matched.has(pairIdx(item.word))) return;
+    if (!sel) { setSel({ side, idx }); return; }
+    if (sel.side === side) { setSel({ side, idx }); return; }
 
-    if (!selected) {
-      setSelected({ side, idx });
-      return;
-    }
-
-    if (selected.side === side) {
-      setSelected({ side, idx });
-      return;
-    }
-
-    const a = selected.side === "word" ? wordOrder[selected.idx] : emojiOrder[selected.idx];
-    const b = side === "word" ? wordOrder[idx] : emojiOrder[idx];
-
+    const a = sel.side === "w" ? wordOrder[sel.idx] : emojiOrder[sel.idx];
+    const b = side === "w" ? wordOrder[idx] : emojiOrder[idx];
     if (a.word === b.word) {
-      const pairIdx = PAIRS.findIndex((p) => p.word === a.word);
-      setMatched((m) => new Set([...m, pairIdx]));
-      setSelected(null);
+      setMatched(m => new Set([...m, pairIdx(a.word)]));
+      setSel(null);
     } else {
-      setError(true);
-      setTimeout(() => { setError(false); setSelected(null); }, 700);
+      setWrong(true); setSel(null);
+      setTimeout(() => setWrong(false), 700);
     }
   };
 
-  const isSelectedItem = (side: "word" | "emoji", idx: number) =>
-    selected?.side === side && selected?.idx === idx;
-
-  const isMatchedWord = (idx: number) => {
-    const pairIdx = PAIRS.findIndex((p) => p.word === wordOrder[idx].word);
-    return matched.has(pairIdx);
-  };
-  const isMatchedEmoji = (idx: number) => {
-    const pairIdx = PAIRS.findIndex((p) => p.word === emojiOrder[idx].word);
-    return matched.has(pairIdx);
-  };
+  const isSelW = (i: number) => sel?.side === "w" && sel.idx === i;
+  const isSelE = (i: number) => sel?.side === "e" && sel.idx === i;
+  const done = matched.size === PAIRS.length;
 
   return (
-    <div className="page" style={{ padding: 32 }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
-        <h2 style={{ fontWeight: 900, fontSize: "1.8rem" }}>🎴 单词连连看</h2>
-        <button className="btn btn-glass" onClick={onExit}>← 返回</button>
+    <div className="page">
+      <div className="page-header">
+        <div><h2 className="page-title">🎴 连连看</h2><p className="page-subtitle">Match Match</p></div>
+        <button className="btn btn-glass btn-sm" onClick={onExit}>← 返回</button>
       </div>
 
-      <p style={{ opacity: 0.75, marginBottom: 20 }}>点击左边的英文单词，再点击右边匹配的图片，连线消除！</p>
+      <div className="page-content scroll-y" style={{ padding: "0 32px 32px" }}>
+        <p className="t-secondary text-sm" style={{ marginBottom: 16 }}>点击左边英文，再点击右边对应图片，连线消除！</p>
 
-      <div style={{ display: "flex", gap: 32 }}>
-        {/* Words */}
-        <div style={{ display: "flex", flexDirection: "column", gap: 12, flex: 1 }}>
-          {wordOrder.map((item, i) => (
-            <motion.div
-              key={item.word}
-              className="glass"
-              style={{
-                padding: "14px 20px", textAlign: "center", cursor: isMatchedWord(i) ? "default" : "pointer",
-                fontSize: "1.2rem", fontWeight: 700,
-                opacity: isMatchedWord(i) ? 0.3 : 1,
-                background: isSelectedItem("word", i) ? "rgba(255,215,0,0.25)" : undefined,
-                border: isSelectedItem("word", i) ? "2px solid var(--gold)" : undefined,
-              }}
-              whileHover={!isMatchedWord(i) ? { scale: 1.04 } : {}}
-              onClick={() => !isMatchedWord(i) && handleSelect("word", i)}
-            >
-              {item.word}
-            </motion.div>
-          ))}
+        <div style={{ display: "flex", gap: 16 }}>
+          {/* Words */}
+          <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 10 }}>
+            {wordOrder.map((item, i) => (
+              <motion.div key={item.word} className="glass"
+                style={{
+                  padding: "14px 20px", textAlign: "center", fontWeight: 700, fontSize: "1.1rem",
+                  cursor: isMatchedW(i) ? "default" : "pointer",
+                  opacity: isMatchedW(i) ? 0.3 : 1,
+                  borderColor: isSelW(i) ? "var(--c-accent)" : undefined,
+                  background: isSelW(i) ? "rgba(79,142,247,0.18)" : undefined,
+                }}
+                whileHover={!isMatchedW(i) ? { scale: 1.03 } : {}}
+                whileTap={!isMatchedW(i) ? { scale: 0.97 } : {}}
+                onClick={() => !isMatchedW(i) && pick("w", i)}>
+                {item.word}
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Emojis */}
+          <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 10 }}>
+            {emojiOrder.map((item, i) => (
+              <motion.div key={item.emoji} className="glass"
+                style={{
+                  padding: "14px 20px", textAlign: "center", fontSize: "1.8rem",
+                  cursor: isMatchedE(i) ? "default" : "pointer",
+                  opacity: isMatchedE(i) ? 0.3 : 1,
+                  borderColor: isSelE(i) ? "var(--c-accent)" : undefined,
+                  background: isSelE(i) ? "rgba(79,142,247,0.18)" : undefined,
+                }}
+                whileHover={!isMatchedE(i) ? { scale: 1.03 } : {}}
+                whileTap={!isMatchedE(i) ? { scale: 0.97 } : {}}
+                onClick={() => !isMatchedE(i) && pick("e", i)}>
+                {item.emoji}
+              </motion.div>
+            ))}
+          </div>
         </div>
 
-        {/* Emojis */}
-        <div style={{ display: "flex", flexDirection: "column", gap: 12, flex: 1 }}>
-          {emojiOrder.map((item, i) => (
-            <motion.div
-              key={item.emoji}
-              className="glass"
-              style={{
-                padding: "14px 20px", textAlign: "center", cursor: isMatchedEmoji(i) ? "default" : "pointer",
-                fontSize: "2rem",
-                opacity: isMatchedEmoji(i) ? 0.3 : 1,
-                background: isSelectedItem("emoji", i) ? "rgba(255,215,0,0.25)" : undefined,
-                border: isSelectedItem("emoji", i) ? "2px solid var(--gold)" : undefined,
-              }}
-              whileHover={!isMatchedEmoji(i) ? { scale: 1.04 } : {}}
-              onClick={() => !isMatchedEmoji(i) && handleSelect("emoji", i)}
-            >
-              {item.emoji}
+        {wrong && <p className="t-red font-700" style={{ marginTop: 14 }}>❌ 不匹配，再试试！</p>}
+
+        <AnimatePresence>
+          {done && (
+            <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }}
+              style={{ marginTop: 28, textAlign: "center" }}>
+              <p style={{ fontSize: 60 }}>🎉</p>
+              <h3 style={{ fontSize: "1.6rem", fontWeight: 900, marginBottom: 16 }}>全部连对了！</h3>
+              <div style={{ display: "flex", gap: 12, justifyContent: "center" }}>
+                <button className="btn btn-primary" onClick={() => setMatched(new Set())}>再玩</button>
+                <button className="btn btn-glass" onClick={onExit}>返回</button>
+              </div>
             </motion.div>
-          ))}
-        </div>
+          )}
+        </AnimatePresence>
       </div>
-
-      {error && (
-        <motion.p
-          initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-          style={{ color: "var(--coral)", fontWeight: 700, marginTop: 16 }}
-        >
-          ❌ 不匹配，再试试！
-        </motion.p>
-      )}
-
-      <AnimatePresence>
-        {finished && (
-          <motion.div
-            initial={{ opacity: 0, scale: 0.7 }}
-            animate={{ opacity: 1, scale: 1 }}
-            style={{ marginTop: 32, textAlign: "center" }}
-          >
-            <div style={{ fontSize: 64 }}>🎉</div>
-            <h3 style={{ fontSize: "1.8rem", fontWeight: 900 }}>全部连对了！</h3>
-            <div style={{ display: "flex", gap: 12, justifyContent: "center", marginTop: 16 }}>
-              <button className="btn btn-primary" onClick={() => { setMatched(new Set()); }}>🔄 再玩</button>
-              <button className="btn btn-glass" onClick={onExit}>← 返回</button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </div>
   );
 }

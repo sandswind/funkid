@@ -2,51 +2,56 @@ import { motion, AnimatePresence } from "framer-motion";
 
 export type OlieMood = "idle" | "listening" | "happy" | "cheer" | "sleep";
 
-interface OlieProps {
-  mood?: OlieMood;
-  size?: number;
-}
-
-const MOOD_EMOJI: Record<OlieMood, string> = {
-  idle:      "🦉",
-  listening: "🦉",   // ears perked (we use CSS ring animation)
-  happy:     "🦉",
-  cheer:     "🎉",
-  sleep:     "😴",
+const MOODS: Record<OlieMood, { emoji: string; anim?: object }> = {
+  idle:      { emoji: "🦉" },
+  listening: { emoji: "🦉" },
+  happy:     { emoji: "🦉" },
+  cheer:     { emoji: "🎉" },
+  sleep:     { emoji: "🦉" },
 };
 
-export function Olie({ mood = "idle", size = 72 }: OlieProps) {
+export function Olie({ mood = "idle", size = 72 }: { mood?: OlieMood; size?: number }) {
+  const isFloat   = mood === "idle";
+  const isGray    = mood === "sleep";
+  const isPulsing = mood === "listening";
+
   return (
-    <AnimatePresence mode="wait">
-      <motion.div
-        key={mood}
-        initial={{ scale: 0.7, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        exit={{ scale: 0.7, opacity: 0 }}
-        transition={{ type: "spring", stiffness: 300, damping: 18 }}
-        style={{
-          fontSize: size,
-          lineHeight: 1,
-          display: "inline-block",
-          filter: mood === "sleep" ? "grayscale(0.5)" : undefined,
-          animation: mood === "idle" ? "float 3s ease-in-out infinite" : undefined,
-        }}
-        title="Olie"
-      >
-        {MOOD_EMOJI[mood]}
-        {mood === "listening" && (
+    <div style={{ position: "relative", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+      {/* Listening ring */}
+      <AnimatePresence>
+        {isPulsing && (
           <motion.div
+            key="ring"
             style={{
               position: "absolute",
-              inset: -8,
+              width: size + 20, height: size + 20,
               borderRadius: "50%",
-              border: "3px solid rgba(255,215,0,0.6)",
+              border: "2.5px solid rgba(255,214,10,0.55)",
+              pointerEvents: "none",
             }}
-            animate={{ scale: [1, 1.3, 1], opacity: [1, 0.4, 1] }}
-            transition={{ duration: 1.2, repeat: Infinity }}
+            animate={{ scale: [1, 1.35, 1], opacity: [0.8, 0.2, 0.8] }}
+            transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
           />
         )}
-      </motion.div>
-    </AnimatePresence>
+      </AnimatePresence>
+
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={mood}
+          initial={{ scale: 0.6, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          exit={{ scale: 0.6, opacity: 0 }}
+          transition={{ type: "spring", stiffness: 320, damping: 20 }}
+          style={{
+            fontSize: size, lineHeight: 1,
+            filter: isGray ? "grayscale(0.7) brightness(0.7)" : undefined,
+            animation: isFloat ? "float 3.2s ease-in-out infinite" : undefined,
+            display: "inline-block",
+          }}
+        >
+          {MOODS[mood].emoji}
+        </motion.div>
+      </AnimatePresence>
+    </div>
   );
 }
