@@ -1,0 +1,22 @@
+[
+  { "word": "apple",  "phonetic": "/ˈæpəl/",  "phonics": ["æ", "p", "əl"],   "zh": "苹果",   "example": "I eat an apple every day.", "image_key": "apple"  },
+  { "word": "bag",    "phonetic": "/bæɡ/",     "phonics": ["b", "æ", "ɡ"],    "zh": "书包",   "example": "My bag is red.", "image_key": "bag"    },
+  { "word": "cat",    "phonetic": "/kæt/",     "phonics": ["k", "æ", "t"],    "zh": "猫",     "example": "The cat is cute.", "image_key": "cat"    },
+  { "word": "dog",    "phonetic": "/dɒɡ/",     "phonics": ["d", "ɒ", "ɡ"],    "zh": "狗",     "example": "I have a dog.", "image_key": "dog"    },
+  { "word": "egg",    "phonetic": "/eɡ/",      "phonics": ["e", "ɡ"],         "zh": "鸡蛋",   "example": "I like eggs for breakfast.", "image_key": "egg"    },
+  { "word": "fish",   "phonetic": "/fɪʃ/",     "phonics": ["f", "ɪ", "ʃ"],    "zh": "鱼",     "example": "The fish is in the water.", "image_key": "fish"   },
+  { "word": "girl",   "phonetic": "/ɡɜːl/",    "phonics": ["ɡ", "ɜː", "l"],   "zh": "女孩",   "example": "The girl is my friend.", "image_key": "girl"   },
+  { "word": "hat",    "phonetic": "/hæt/",     "phonics": ["h", "æ", "t"],    "zh": "帽子",   "example": "She wears a hat.", "image_key": "hat"    },
+  { "word": "ice",    "phonetic": "/aɪs/",     "phonics": ["aɪ", "s"],        "zh": "冰",     "example": "Ice is cold.", "image_key": "ice"    },
+  { "word": "jam",    "phonetic": "/dʒæm/",    "phonics": ["dʒ", "æ", "m"],   "zh": "果酱",   "example": "I put jam on my bread.", "image_key": "jam"    },
+  { "word": "kite",   "phonetic": "/kaɪt/",    "phonics": ["k", "aɪ", "t"],   "zh": "风筝",   "example": "We fly a kite in the park.", "image_key": "kite"   },
+  { "word": "lion",   "phonetic": "/ˈlaɪən/",  "phonics": ["l", "aɪ", "ən"], "zh": "狮子",   "example": "The lion is strong.", "image_key": "lion"   },
+  { "word": "milk",   "phonetic": "/mɪlk/",    "phonics": ["m", "ɪ", "lk"],   "zh": "牛奶",   "example": "I drink milk every morning.", "image_key": "milk"   },
+  { "word": "nose",   "phonetic": "/nəʊz/",    "phonics": ["n", "əʊ", "z"],   "zh": "鼻子",   "example": "My nose is small.", "image_key": "nose"   },
+  { "word": "orange", "phonetic": "/ˈɒrɪndʒ/", "phonics": ["ɒ", "r", "ɪndʒ"], "zh": "橙子",  "example": "An orange is sweet.", "image_key": "orange" },
+  { "word": "pen",    "phonetic": "/pen/",     "phonics": ["p", "e", "n"],    "zh": "钢笔",   "example": "I write with a pen.", "image_key": "pen"    },
+  { "word": "queen",  "phonetic": "/kwiːn/",   "phonics": ["kw", "iː", "n"],  "zh": "女王",   "example": "The queen wears a crown.", "image_key": "queen"  },
+  { "word": "red",    "phonetic": "/red/",     "phonics": ["r", "e", "d"],    "zh": "红色",   "example": "I like the red apple.", "image_key": "red"    },
+  { "word": "sun",    "phonetic": "/sʌn/",     "phonics": ["s", "ʌ", "n"],    "zh": "太阳",   "example": "The sun is bright.", "image_key": "sun"    },
+  { "word": "tree",   "phonetic": "/triː/",    "phonics": ["tr", "iː"],       "zh": "树",     "example": "A bird sits in the tree.", "image_key": "tree"   }
+]

@@ -1,0 +1,13 @@
+{
+  "id": "g3_l01",
+  "title": "A Magic Adventure 神奇冒险",
+  "grade": 3,
+  "sentences": [
+    { "text": "One sunny morning, Tom found a map in the garden.", "translation": "一个晴朗的早晨，汤姆在花园里找到了一张地图。" },
+    { "text": "The map showed a path to a hidden treasure.",       "translation": "地图指向一处隐藏的宝藏。" },
+    { "text": "He packed his bag and started the journey.",        "translation": "他收拾好书包，踏上了旅途。" },
+    { "text": "On the way, he met a friendly parrot.",             "translation": "途中，他遇见了一只友好的鹦鹉。" },
+    { "text": "The parrot said, 'I know where the treasure is!'", "translation": "鹦鹉说：'我知道宝藏在哪里！'" },
+    { "text": "They worked together and discovered something amazing.", "translation": "他们齐心协力，发现了令人惊喜的东西。" }
+  ]
+}

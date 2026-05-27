@@ -1,0 +1,13 @@
+{
+  "id": "g2_l01",
+  "title": "At the Zoo 动物园一日游",
+  "grade": 2,
+  "sentences": [
+    { "text": "Today we are going to the zoo.",         "translation": "今天我们去动物园。" },
+    { "text": "I can see a big elephant over there.",   "translation": "我能看到那边有一头大象。" },
+    { "text": "The monkey is eating a banana.",         "translation": "猴子正在吃香蕉。" },
+    { "text": "Look! The tiger is sleeping.",           "translation": "看！老虎在睡觉。" },
+    { "text": "My favourite animal is the rabbit.",     "translation": "我最喜欢的动物是兔子。" },
+    { "text": "What is your favourite animal?",         "translation": "你最喜欢什么动物？" }
+  ]
+}

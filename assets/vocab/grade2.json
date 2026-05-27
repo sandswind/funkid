@@ -1,0 +1,22 @@
+[
+  { "word": "animal",   "phonetic": "/ˈænɪməl/",   "phonics": ["æ", "nɪ", "məl"],    "zh": "动物",   "example": "A dog is an animal.", "image_key": "animal"   },
+  { "word": "balloon",  "phonetic": "/bəˈluːn/",   "phonics": ["bə", "luː", "n"],     "zh": "气球",   "example": "I have a red balloon.", "image_key": "balloon"  },
+  { "word": "candle",   "phonetic": "/ˈkændl/",    "phonics": ["k", "æn", "dl"],      "zh": "蜡烛",   "example": "We light a candle.", "image_key": "candle"   },
+  { "word": "dance",    "phonetic": "/dɑːns/",     "phonics": ["d", "ɑː", "ns"],      "zh": "跳舞",   "example": "I love to dance.", "image_key": "dance"    },
+  { "word": "elephant", "phonetic": "/ˈelɪfənt/",  "phonics": ["e", "lɪ", "fənt"],   "zh": "大象",   "example": "An elephant is big.", "image_key": "elephant" },
+  { "word": "flower",   "phonetic": "/ˈflaʊər/",   "phonics": ["fl", "aʊ", "ər"],    "zh": "花",     "example": "The flower is beautiful.", "image_key": "flower"   },
+  { "word": "grape",    "phonetic": "/ɡreɪp/",     "phonics": ["ɡr", "eɪ", "p"],     "zh": "葡萄",   "example": "Grapes are purple.", "image_key": "grape"    },
+  { "word": "happy",    "phonetic": "/ˈhæpi/",     "phonics": ["h", "æ", "pi"],       "zh": "开心的", "example": "I am happy today.", "image_key": "happy"    },
+  { "word": "island",   "phonetic": "/ˈaɪlənd/",   "phonics": ["aɪ", "lənd"],         "zh": "岛",     "example": "We visit a small island.", "image_key": "island"   },
+  { "word": "jacket",   "phonetic": "/ˈdʒækɪt/",   "phonics": ["dʒ", "æk", "ɪt"],    "zh": "夹克",   "example": "He wears a blue jacket.", "image_key": "jacket"   },
+  { "word": "kitchen",  "phonetic": "/ˈkɪtʃɪn/",   "phonics": ["k", "ɪtʃ", "ɪn"],    "zh": "厨房",   "example": "Mom cooks in the kitchen.", "image_key": "kitchen"  },
+  { "word": "lemon",    "phonetic": "/ˈlemən/",    "phonics": ["l", "e", "mən"],      "zh": "柠檬",   "example": "Lemon juice is sour.", "image_key": "lemon"    },
+  { "word": "monkey",   "phonetic": "/ˈmʌŋki/",    "phonics": ["m", "ʌŋ", "ki"],      "zh": "猴子",   "example": "The monkey climbs the tree.", "image_key": "monkey"   },
+  { "word": "number",   "phonetic": "/ˈnʌmbər/",   "phonics": ["n", "ʌm", "bər"],     "zh": "数字",   "example": "Seven is my favourite number.", "image_key": "number"   },
+  { "word": "ocean",    "phonetic": "/ˈəʊʃn/",     "phonics": ["əʊ", "ʃn"],           "zh": "海洋",   "example": "The ocean is deep.", "image_key": "ocean"    },
+  { "word": "parrot",   "phonetic": "/ˈpærət/",    "phonics": ["p", "æ", "rət"],      "zh": "鹦鹉",   "example": "The parrot says hello.", "image_key": "parrot"   },
+  { "word": "rabbit",   "phonetic": "/ˈræbɪt/",    "phonics": ["r", "æb", "ɪt"],      "zh": "兔子",   "example": "A rabbit has long ears.", "image_key": "rabbit"   },
+  { "word": "school",   "phonetic": "/skuːl/",     "phonics": ["sk", "uː", "l"],      "zh": "学校",   "example": "I go to school every day.", "image_key": "school"   },
+  { "word": "tiger",    "phonetic": "/ˈtaɪɡər/",   "phonics": ["t", "aɪ", "ɡər"],    "zh": "老虎",   "example": "The tiger is fast.", "image_key": "tiger"    },
+  { "word": "umbrella", "phonetic": "/ʌmˈbrelə/",  "phonics": ["ʌm", "brel", "ə"],   "zh": "雨伞",   "example": "I use an umbrella in the rain.", "image_key": "umbrella" }
+]
