@@ -1,25 +1,25 @@
 import { motion } from "framer-motion";
 
-interface StarRatingProps {
-  stars: number; // 0–3
-  size?: number;
-}
+interface StarRatingProps { stars: number; size?: number; }
 
-export function StarRating({ stars, size = 32 }: StarRatingProps) {
+export function StarRating({ stars, size = 30 }: StarRatingProps) {
   return (
-    <div style={{ display: "flex", gap: 6 }}>
-      {[1, 2, 3].map((n) => (
-        <motion.span
-          key={n}
-          className={`star${n > stars ? " star-dim" : ""}`}
-          style={{ fontSize: size }}
-          initial={n <= stars ? { scale: 0 } : {}}
-          animate={n <= stars ? { scale: 1 } : {}}
-          transition={{ delay: (n - 1) * 0.15, type: "spring", stiffness: 300 }}
-        >
-          ⭐
-        </motion.span>
-      ))}
+    <div className="star-wrap">
+      {[1, 2, 3].map((n) => {
+        const lit = n <= stars;
+        return (
+          <motion.span
+            key={n}
+            className={`star${lit ? "" : " star-dim"}`}
+            style={{ fontSize: size }}
+            initial={lit ? { scale: 0, rotate: -30 } : { scale: 1 }}
+            animate={lit ? { scale: 1, rotate: 0 }  : { scale: 1 }}
+            transition={{ delay: (n - 1) * 0.14, type: "spring", stiffness: 380, damping: 18 }}
+          >
+            ⭐
+          </motion.span>
+        );
+      })}
     </div>
   );
 }

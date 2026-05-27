@@ -1,12 +1,12 @@
 import { useState, useCallback, useRef } from "react";
 import { invoke } from "@tauri-apps/api/core";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { useWordTick } from "../hooks/useTauriEvents";
 import { useAppStore } from "../store/useAppStore";
 import { KaraokeText } from "../components/KaraokeText";
 import { Olie } from "../components/Olie";
 
-const SAMPLE_SENTENCES = [
+const SAMPLES = [
   "The quick brown fox jumps over the lazy dog.",
   "Hello! My name is Olie. I am a friendly owl.",
   "I like to read books and learn new English words.",
@@ -15,160 +15,147 @@ const SAMPLE_SENTENCES = [
 ];
 
 const VOICES = [
-  { id: "owl",   label: "🦉 奥利" },
-  { id: "bear",  label: "🐻 小熊" },
-  { id: "robot", label: "🤖 机器人" },
-  { id: "girl",  label: "👧 小女孩" },
+  { id: "owl",   label: "🦉 Olie" },
+  { id: "bear",  label: "🐻 Bear" },
+  { id: "robot", label: "🤖 Robot" },
+  { id: "girl",  label: "👧 Jenny" },
 ];
 
 const SPEEDS = [
-  { value: 0.7, label: "🐢 慢速" },
-  { value: 1.0, label: "🐇 正常" },
-  { value: 1.2, label: "🚀 快速" },
+  { value: 0.7, label: "🐢 Slow" },
+  { value: 1.0, label: "🐇 Normal" },
+  { value: 1.2, label: "🚀 Fast" },
 ];
 
-interface TtsSpeakResult {
+interface TtsResult {
   audio_path: string;
   word_timestamps: { word: string; start_ms: number; end_ms: number }[];
 }
 
 export default function ReadAloud() {
-  const settings = useAppStore((s) => s.settings);
+  const settings   = useAppStore((s) => s.settings);
   const addToVocab = useAppStore((s) => s.addToVocab);
 
-  const [text, setText] = useState(SAMPLE_SENTENCES[0]);
-  const [voice, setVoice] = useState(settings?.tts_voice ?? "owl");
-  const [speed, setSpeed] = useState(settings?.tts_speed ?? 1.0);
-  const [isLoading, setIsLoading] = useState(false);
+  const [text, setText]       = useState(SAMPLES[0]);
+  const [voice, setVoice]     = useState(settings?.tts_voice ?? "owl");
+  const [speed, setSpeed]     = useState(settings?.tts_speed ?? 1.0);
+  const [loading, setLoading] = useState(false);
   const [activeIdx, setActiveIdx] = useState(-1);
-  const [dictWord, setDictWord] = useState<string | null>(null);
+  const [dictWord, setDictWord]   = useState<string | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
-  // Listen for word tick events from Rust (authoritative karaoke clock)
-  useWordTick(
-    useCallback(({ word_index }) => {
-      setActiveIdx(word_index);
-    }, [])
-  );
+  useWordTick(useCallback(({ word_index }) => setActiveIdx(word_index), []));
 
   const speak = async () => {
-    if (isLoading) return;
-    setIsLoading(true);
-    setActiveIdx(-1);
+    if (loading) return;
+    setLoading(true); setActiveIdx(-1);
     try {
-      const result = await invoke<TtsSpeakResult>("tts_speak", { text, voice, speed });
-      // Play the audio file
-      if (audioRef.current) audioRef.current.pause();
-      const audio = new Audio(`file://${result.audio_path}`);
-      audioRef.current = audio;
-      audio.play().catch((e) => console.warn("Audio play error:", e));
-    } catch (err) {
-      console.error("TTS error:", err);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const handleWordClick = (word: string) => {
-    setDictWord(word.replace(/[^a-zA-Z']/g, ""));
+      const r = await invoke<TtsResult>("tts_speak", { text, voice, speed });
+      audioRef.current?.pause();
+      const a = new Audio(`file://${r.audio_path}`);
+      audioRef.current = a;
+      a.play().catch(console.warn);
+    } catch (e) { console.error(e); }
+    finally { setLoading(false); }
   };
 
   const words = text.split(/\s+/);
 
   return (
-    <div className="page" style={{ padding: 32 }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
-        <h2 style={{ fontSize: "1.8rem", fontWeight: 900 }}>🔊 智能朗读</h2>
-        <Olie mood={isLoading ? "happy" : "idle"} size={52} />
+    <div className="page">
+      {/* Header */}
+      <div className="page-header">
+        <div>
+          <h2 className="page-title">🔊 智能朗读</h2>
+          <p className="page-subtitle">Read Aloud</p>
+        </div>
+        <Olie mood={loading ? "happy" : "idle"} size={52} />
       </div>
 
-      {/* Voice selector */}
-      <div className="glass" style={{ padding: 16, marginBottom: 16, display: "flex", gap: 10, flexWrap: "wrap" }}>
-        {VOICES.map((v) => (
-          <button
-            key={v.id}
-            className={`btn ${voice === v.id ? "btn-primary" : "btn-glass"}`}
-            onClick={() => setVoice(v.id)}
-          >
-            {v.label}
-          </button>
-        ))}
-      </div>
+      <div className="page-content scroll-y" style={{ padding: "0 32px 32px", display: "flex", flexDirection: "column", gap: 16 }}>
 
-      {/* Speed selector */}
-      <div className="glass" style={{ padding: 16, marginBottom: 16, display: "flex", gap: 10 }}>
-        {SPEEDS.map((s) => (
-          <button
-            key={s.value}
-            className={`btn ${speed === s.value ? "btn-primary" : "btn-glass"}`}
-            onClick={() => setSpeed(s.value)}
-          >
-            {s.label}
-          </button>
-        ))}
-      </div>
-
-      {/* Sample sentences */}
-      <div style={{ display: "flex", gap: 8, marginBottom: 16, flexWrap: "wrap" }}>
-        {SAMPLE_SENTENCES.map((s, i) => (
-          <button
-            key={i}
-            className="btn btn-glass"
-            style={{ fontSize: "0.75rem", padding: "6px 12px" }}
-            onClick={() => setText(s)}
-          >
-            例句 {i + 1}
-          </button>
-        ))}
-      </div>
-
-      {/* Text area */}
-      <div className="glass" style={{ padding: 20, marginBottom: 20 }}>
-        <textarea
-          value={text}
-          onChange={(e) => setText(e.target.value)}
-          rows={3}
-          style={{
-            width: "100%", background: "transparent", border: "none", outline: "none",
-            color: "white", fontFamily: "var(--font-en)", fontSize: "1.1rem",
-            resize: "vertical",
-          }}
-          placeholder="输入或粘贴英文课文..."
-        />
-      </div>
-
-      {/* Karaoke display */}
-      <div className="glass" style={{ padding: 24, marginBottom: 24, minHeight: 80 }}>
-        <KaraokeText words={words} activeIndex={activeIdx} onWordClick={handleWordClick} />
-      </div>
-
-      {/* Speak button */}
-      <button className="btn btn-primary btn-large" onClick={speak} disabled={isLoading}>
-        {isLoading ? "⏳ 正在生成..." : "🔊 开始朗读"}
-      </button>
-
-      {/* Inline dict popup */}
-      {dictWord && (
-        <motion.div
-          className="glass"
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          style={{ position: "fixed", bottom: 40, right: 40, padding: 24, width: 280, zIndex: 100 }}
-        >
-          <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 12 }}>
-            <h4 style={{ fontWeight: 900, fontSize: "1.2rem" }}>{dictWord}</h4>
-            <button className="btn btn-glass" style={{ padding: "4px 10px", minHeight: "auto" }} onClick={() => setDictWord(null)}>✕</button>
+        {/* Voice selector */}
+        <div>
+          <p className="text-sm t-secondary font-600" style={{ marginBottom: 8 }}>角色声音</p>
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+            {VOICES.map((v) => (
+              <button key={v.id}
+                className={`btn btn-sm ${voice === v.id ? "btn-tonal active" : "btn-glass"}`}
+                onClick={() => setVoice(v.id)}>
+                {v.label}
+              </button>
+            ))}
           </div>
-          <p style={{ opacity: 0.75 }}>点击「魔法字典」查看完整释义 📖</p>
-          <button
-            className="btn btn-primary"
-            style={{ marginTop: 12, width: "100%" }}
-            onClick={() => { addToVocab(dictWord); setDictWord(null); }}
+        </div>
+
+        {/* Speed selector */}
+        <div>
+          <p className="text-sm t-secondary font-600" style={{ marginBottom: 8 }}>朗读速度</p>
+          <div className="segment">
+            {SPEEDS.map((s) => (
+              <button key={s.value}
+                className={`segment-item${speed === s.value ? " active" : ""}`}
+                onClick={() => setSpeed(s.value)}>
+                {s.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Sample picker */}
+        <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+          {SAMPLES.map((s, i) => (
+            <button key={i} className="btn btn-glass btn-sm btn-pill"
+              onClick={() => setText(s)}>
+              例句 {i + 1}
+            </button>
+          ))}
+        </div>
+
+        {/* Text input */}
+        <div className="glass" style={{ padding: 4 }}>
+          <textarea className="textarea" rows={3}
+            value={text} onChange={(e) => setText(e.target.value)}
+            placeholder="输入或粘贴英文课文…" />
+        </div>
+
+        {/* Karaoke display */}
+        <div className="glass" style={{ padding: "20px 24px", minHeight: 72 }}>
+          <KaraokeText words={words} activeIndex={activeIdx}
+            onWordClick={(w) => setDictWord(w.replace(/[^a-zA-Z']/g, ""))} />
+        </div>
+
+        {/* Speak CTA */}
+        <motion.button
+          className="btn btn-primary btn-lg w-full"
+          onClick={speak} disabled={loading}
+          whileTap={{ scale: 0.97 }}
+        >
+          {loading ? "⏳ 正在生成语音…" : "🔊 开始朗读"}
+        </motion.button>
+      </div>
+
+      {/* Inline word popup */}
+      <AnimatePresence>
+        {dictWord && (
+          <motion.div className="glass glass-strong"
+            initial={{ opacity: 0, y: 14, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0,  scale: 1 }}
+            exit={{    opacity: 0, y: 14, scale: 0.95 }}
+            style={{ position: "fixed", bottom: 90, right: 28, width: 260, padding: 20, zIndex: 200 }}
           >
-            🐉 加入生词本
-          </button>
-        </motion.div>
-      )}
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
+              <span style={{ fontWeight: 900, fontSize: "1.3rem" }}>{dictWord}</span>
+              <button className="btn btn-glass btn-sm btn-icon" onClick={() => setDictWord(null)}>✕</button>
+            </div>
+            <p className="t-secondary text-sm" style={{ marginBottom: 12 }}>点击「字典」查看完整释义 📖</p>
+            <button className="btn btn-primary btn-sm w-full"
+              onClick={() => { addToVocab(dictWord); setDictWord(null); }}>
+              🐉 加入生词本
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
